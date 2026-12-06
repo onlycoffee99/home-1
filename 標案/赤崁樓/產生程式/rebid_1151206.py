@@ -143,6 +143,14 @@ for p in body.iter(qn('w:p')):
         if x.text and ('大概這感覺' in x.text or 'AI亂畫' in x.text or '要再重畫' in x.text):
             x.text = re.sub(r'\(?大概這感覺[^)]*\)?|AI亂畫\)?|要再重畫！?', '', x.text)
 
+# 跨 run 的「(AI亂畫)」備註(圖10 標題與目錄)
+for p in body.iter(qn('w:p')):
+    ts = [t for t in p.iter(qn('w:t')) if t.text]
+    for k in range(len(ts)):
+        seq = ''.join(t.text for t in ts[k:k+4])
+        if seq.startswith('(AI亂畫)') or seq.startswith('（AI亂畫）'):
+            for t in ts[k:k+4]:
+                if t.text in ('(', '（', 'AI', '亂畫', ')', '）', 'AI亂畫'): t.text = ''
 # ================= D. 參、營運管理與組織人力 =================
 set_par(find('本團隊以「赤崁樓的文化茶館」為行銷主軸'),
  '本團隊以「窗外就是茶單——赤崁樓的文化茶館」為行銷主軸，行銷內容全部取材自赤崁樓與府城本身的歷史與節慶，整合線上社群、線下活動及地方串聯，並由傳宇智聯有限公司提供AI行銷與社群策略支援，建立一致之品牌形象。所有廣告、文宣及媒體宣傳內容均避免政治性及宗教性，並於辦理前報經機關同意。')
