@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:14mm 14mm 14mm 14mm}
+body{font-family:"WenQuanYi Zen Hei",sans-serif;font-size:10.5pt;line-height:1.5;color:#222}
+h1{font-size:16pt;margin:0 0 2mm;border-bottom:2px solid #6b4226;padding-bottom:2mm}
+.sub{color:#666;font-size:9pt;margin-bottom:4mm}
+h2{font-size:12pt;color:#fff;background:#6b4226;padding:1.2mm 3mm;margin:5mm 0 2mm}
+table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}
+th,td{border:1px solid #999;padding:1.2mm 2mm;vertical-align:top}
+th{background:#f1e7dc}
+.box{border:1.5px solid #6b4226;background:#fbf7f2;padding:2.5mm 3.5mm;margin:2mm 0}
+.note{font-size:9pt;color:#555}
+.pb{page-break-before:always}
+.log td{height:9.5mm}
+.log th{font-size:8.5pt;padding:1mm}
+.star{color:#b03a2e;font-weight:bold}
+</style></head><body>
+
+<h1>精品咖啡風味指紋計畫｜烘焙數據規格</h1>
+<div class="sub">鑫和洋行（SBIR 先期研究 A 版）　115/12/6 訂　｜　設備：Sonofresco 全自動熱風式烘豆機（600 g）</div>
+
+<h2>一、計畫定位：機器有限，就是要解決的問題</h2>
+<div class="box">全自動烘豆機只能設定 7 點溫度與下豆溫度，無法記錄烘焙過程；換生豆批次、換季節、未來換大型機時，只能憑烘豆師經驗反覆試烘。<b>本計畫不改機器</b>，以外加量測（秤重、計時、色度、溫度記錄、嘉大成分分析）把烘焙結果數據化，建立「設定 → 結果 → 風味」的對應。</div>
+
+<h2>二、既有資料：設定檔「[４號] 184」判讀</h2>
+<table>
+<tr><th>時間</th><th>設定溫度 °C</th><th>說明</th></tr>
+<tr><td>0:00 → 5:25</td><td>20 → 164.5</td><td>升溫、脫水（3 段）</td></tr>
+<tr><td>5:25 → 10:20</td><td>164.5 → 184</td><td>慢升段（每分鐘約 4 °C）</td></tr>
+<tr><td>10:20 → 11:30</td><td>184 → 209.7</td><td><b>收尾段＝實際下豆區間</b>，實際常在<b>接近 11 分</b>下豆</td></tr>
+<tr><td>11:30 → 18:00</td><td>209.7 → 242</td><td>曲線尾段，只有極深焙（221／224.5）才會跑到</td></tr>
+</table>
+<table>
+<tr><th>選的下豆溫度</th><td>188 °C</td><td>191 °C</td><td>195 °C</td><td>200 °C</td><td>205 °C</td></tr>
+<tr><th>照曲線約幾分下豆</th><td>10:30</td><td>10:39</td><td>10:49</td><td>11:03</td><td>11:17</td></tr>
+</table>
+<div class="note">設定檔共 10 段下豆溫度：176、179、183、188、191、195、200、205、221、224.5 °C（＝10 個烘焙度）。設定檔是「配方」，不是每鍋紀錄 → 每鍋紀錄要從現在開始建立。</div>
+
+<h2>三、每鍋紀錄欄位規格（從今天開始，不用買設備）</h2>
+<table>
+<tr><th>欄位</th><th>單位／精度</th><th>怎麼量</th></tr>
+<tr><td>日期、鍋號</td><td>例：1151206-01</td><td>當天第幾鍋</td></tr>
+<tr><td>豆名、生豆批次</td><td>—</td><td>對照麻袋標籤／進貨單</td></tr>
+<tr><td>設定檔、選的下豆溫度</td><td>°C</td><td>看機器</td></tr>
+<tr><td>入豆重量、出豆重量</td><td>g，到 1 g</td><td>秤（同一台秤）</td></tr>
+<tr><td>失重率</td><td>%，到 0.1</td><td>（入−出）÷入×100，可由表格自動算</td></tr>
+<tr><td><span class="star">總烘焙時間</span></td><td><span class="star">分:秒，記到秒</span></td><td>開始到下豆，手機計時</td></tr>
+<tr><td>一爆開始時間</td><td>分:秒</td><td>聽到第一聲</td></tr>
+<tr><td>室溫、天氣</td><td>°C</td><td>溫度計</td></tr>
+<tr><td>豆色照片</td><td>1 張</td><td>固定同一盞燈、同一張白紙背景；計畫中改用色度計量 Agtron</td></tr>
+<tr><td>備註</td><td>—</td><td>用途（零售／掛耳／代工客戶）、異常狀況</td></tr>
+</table>
+
+<h2>四、要提供的資料清單（依優先順序）</h2>
+<table>
+<tr><th>#</th><th>資料</th><th>怎麼給</th><th>誰</th></tr>
+<tr><td>1</td><td><b>每鍋紀錄</b>（最重要）</td><td>第三節欄位，每鍋填</td><td>徐鈺清</td></tr>
+<tr><td>2</td><td>所有豆子的設定檔</td><td>匯出 txt 直接傳（同「4號 184」）</td><td>徐鈺清</td></tr>
+<tr><td>3</td><td>生豆資料</td><td>麻袋標籤／進貨單拍照（產區、處理法、海拔、水分）</td><td>老闆／徐鈺清</td></tr>
+<tr><td>4</td><td>試烘次數</td><td>最近 3～5 支新豆，各試幾鍋才定配方（憑記憶）</td><td>徐鈺清</td></tr>
+<tr><td>5</td><td>客戶風味要求與回饋</td><td>寒舍淺／中／深焙規格、金屬中心掛耳規格、客人回饋截圖</td><td>老闆</td></tr>
+<tr><td>6</td><td>機器照片</td><td>銘牌、操作螢幕各 1 張（確認型號、是否能匯出）</td><td>老闆</td></tr>
+</table>
+<div class="note">銷量、生豆進貨金額、營收、掛耳規格 → Claude 自行從帳務資料整理，不用另外提供。</div>
+
+<h2>五、計畫中外加的量測（不拆機、不影響保固）</h2>
+<table>
+<tr><th>設備</th><th>用途</th><th>編列方式</th></tr>
+<tr><td>溫度記錄器（探針放出風口／豆槽外）</td><td>記錄烘焙過程溫度，看實際是否跟得上設定曲線</td><td>消耗性器材或研發項目；型號與位置由嘉大簡老師評估</td></tr>
+<tr><td>色度計</td><td>量 Agtron 色度，取代照片</td><td>計畫中購置</td></tr>
+<tr><td>嘉大成分分析</td><td>代表樣品風味成分</td><td>委託研究</td></tr>
+</table>
+
+<h2>六、查核點（草案，數字待每鍋紀錄算出後定）</h2>
+<table>
+<tr><th>項目</th><th>目標</th><th>基準來源</th></tr>
+<tr><td>同設定檔、同下豆溫度 10 鍋一致性</td><td>總時間差 ≤ ±15 秒；失重率差 ≤ ±0.5 個百分點；Agtron 差 ≤ ±2</td><td>計畫前每鍋紀錄（現行基準：接近 11 分下豆）</td></tr>
+<tr><td>新豆試烘次數</td><td>較基準減少【30】%</td><td>第四節第 4 項</td></tr>
+<tr><td>配方設定檔資料庫</td><td>【N】支豆，含生豆資料與烘焙結果</td><td>第四節第 2、3 項</td></tr>
+</table>
+
+<h2>七、待確認</h2>
+<table>
+<tr><td>① 4 號是哪一支豆？平常選哪個下豆溫度？</td><td>② 一爆大約幾分幾秒、幾度？</td></tr>
+<tr><td colspan="2">③ 機器實際溫度是否跟得上設定曲線？（有落後＝同設定每鍋時間會飄，正是本計畫要量的）</td></tr>
+</table>
+
+<div class="pb"></div>
+<h1>每鍋烘焙紀錄表</h1>
+<div class="sub">豆名：＿＿＿＿＿＿＿＿　生豆批次：＿＿＿＿＿＿　設定檔：＿＿＿＿＿＿　紀錄人：＿＿＿＿＿＿　（總時間請記到秒；豆色照片固定燈光與白紙背景）</div>
+<table class="log">
+<tr><th>日期</th><th>鍋號</th><th>下豆溫度 °C</th><th>入豆 g</th><th>出豆 g</th><th>失重率 %</th><th>總時間 分:秒</th><th>一爆 分:秒</th><th>室溫 °C</th><th>照片</th><th style="width:22%">備註</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>□</td><td></td></tr>
+</table>
+<div class="note">失重率 =（入豆 − 出豆）÷ 入豆 × 100。每張填滿請拍照傳給 Claude 彙整。</div>
+</body></html>
