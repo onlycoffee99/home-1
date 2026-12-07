@@ -13,6 +13,20 @@ const md = fs.readFileSync(input, 'utf8').replace(/^---\s*$/gm, '');
 let body = marked.parse(md);
 body = body.replace(/【([^】]*)】/g, '<span class="fill">【$1】</span>');
 
+// PLAIN=1:純文字排版、不用顏色(老闆 115/12/7)
+const PLAIN_CSS = `<style>
+:root{--brand:#000;--accent:#000;--tint:#fff;--line:#000;--ink:#000}
+h1{color:#000;border-bottom:1.5px solid #000}
+h2{color:#000;background:none;padding:0 0 1mm;border-bottom:.8px solid #000;border-radius:0}
+h3{color:#000;border-left:none;padding-left:0}
+strong{color:#000}
+blockquote{background:none;border:none;border-left:none;padding:0 0 0 5mm;color:#000}
+th{background:none;color:#000}th,td{border:.7px solid #000}tbody tr:nth-child(even) td{background:none}
+code{background:none;padding:0}
+.fill{background:none;padding:0}
+.internal{border:.8px dashed #000;background:none;color:#000}.internal h2{background:none;color:#000;margin:2mm 0}
+.cards>li{border:none;background:none;padding:1mm 0 1mm 8mm}.cards>li::before{background:none;color:#000;width:auto;height:auto;line-height:inherit;top:1mm;left:0;content:counter(c) "."}
+</style>`;
 const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -40,7 +54,7 @@ code{font-family:inherit;background:#f1ebe3;padding:0 1mm;border-radius:1mm;font
 .cards{list-style:none;padding:0;counter-reset:c}
 .cards>li{counter-increment:c;position:relative;margin:2.5mm 0;padding:2.5mm 4mm 2.5mm 13mm;border:1px solid var(--line);border-radius:2mm;background:#fffaf4;break-inside:avoid}
 .cards>li::before{content:counter(c);position:absolute;left:3.5mm;top:2.6mm;width:7mm;height:7mm;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;text-align:center;line-height:7mm}
-</style></head><body>${body}
+</style>${process.env.PLAIN ? PLAIN_CSS : ''}</head><body>${body}
 <script>
 // 「送件版刪掉」的段落包灰色虛線框
 document.querySelectorAll('h2').forEach(h=>{if(!/送件版刪掉/.test(h.textContent))return;const box=document.createElement('div');box.className='internal';h.before(box);let n=h;const list=[];while(n&&!(n!==h&&n.tagName==='H2')){list.push(n);n=n.nextElementSibling}list.forEach(x=>box.appendChild(x))});
@@ -55,7 +69,7 @@ document.querySelectorAll('p').forEach(p=>{if(/三個亮點/.test(p.textContent)
   await p.setContent(html, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   await p.evaluate(() => document.fonts.ready);
   const fonts = await p.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
-  const foot = `<div style="width:100%;font-size:7.5pt;color:#8a7b70;padding:0 17mm;display:flex;font-family:sans-serif"><span>${footTitle}</span><span style="margin-left:auto">第 <span class="pageNumber"></span> 頁／共 <span class="totalPages"></span> 頁</span></div>`;
+  const foot = `<div style="width:100%;font-size:7.5pt;color:#000;padding:0 17mm;display:flex;font-family:sans-serif"><span>${footTitle}</span><span style="margin-left:auto">第 <span class="pageNumber"></span> 頁／共 <span class="totalPages"></span> 頁</span></div>`;
   await p.pdf({ path: output, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: foot });
   await b.close();
   console.log('已產出 ' + output + '(字型:' + ([...new Set(fonts)].join('、') || '系統預設') + ')');
