@@ -329,7 +329,7 @@ shrink(tb, 9, 280000)
 # ---------- 8 人力 ----------
 s = S[7]
 t = find(s, '表格 10'); tb = t.table
-for j, v in enumerate(['0', '0', '【】', '【】', '【】', '【】', '0']):
+for j, v in enumerate(['0', '0', '【】', '【】', '1', '1', '0']):
     cell(tb.cell(3, j), v, 10, center=True)
 t = find(s, '表格 6'); tb = t.table
 ppl = [
