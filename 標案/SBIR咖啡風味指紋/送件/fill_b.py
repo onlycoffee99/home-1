@@ -175,12 +175,12 @@ rows = [
 cell(tb.cell(2, 0), '咖啡飲品及餐點(門市)\n舞荳咖啡豆(零售/批發)\n掛耳包及客製代工', 8)
 for j, v in enumerate(['—', '【】\n【】\n【】', '免填', '—', '【】\n【】\n【】', '免填', '—', '【】\n【】\n【】', '免填'], 1):
     cell(tb.cell(2, j), v, 8, center=True)
-for j in (2, 5, 8):
-    cell(tb.cell(3, j), '【】', 8, center=True)
-cell(tb.cell(4, 1), '【】', 8, center=True); cell(tb.cell(4, 4), '【】', 8, center=True); cell(tb.cell(4, 7), '【】', 8, center=True)
+for j, v in ((2, '1,661'), (5, '2,034'), (8, '1,279')):
+    cell(tb.cell(3, j), v, 8, center=True)
+cell(tb.cell(4, 1), '1,661', 8, center=True); cell(tb.cell(4, 4), '2,034', 8, center=True); cell(tb.cell(4, 7), '1,279', 8, center=True)
 for j in (1, 4, 7):
     cell(tb.cell(5, j), '0', 8, center=True); cell(tb.cell(6, j), '0%', 8, center=True)
-cell(tb.cell(7, 1), '研發以人員自行投入，未單獨列帳，故(B)為0；營業額為72941298統編，不含公園一館(92629289)；114年兩統編合計3,558千元', 8)
+cell(tb.cell(7, 1), '營業額依營業稅401銷售額彙總（統編72941298，不含公園一館92629289），待以結算申報書核對；113年3–4月、7–8月營收偏低係【原因】；研發以人員自行投入未單獨列帳，故(B)為0', 8)
 cell(tb.cell(8, 1), '500 千元', 9)
 shrink(tb, 8, 200000)
 textbox(s, 700000, 5700000, 10800000, 600000, [
@@ -404,7 +404,6 @@ set_tf(body(s).text_frame, [
     '5.國立嘉義大學委託研究合作意向書【待簽】',
     '6.法德利科技管理顧問業登記與服務能量登錄證書【待補】',
     '7.烘豆機銷貨單與財產目錄（113/6/25，148千元）【發票、付清證明待補】',
-    '8.女性創業加分佐證：商業登記（負責人鄭玉屏）',
 ], 14)
 
 # 重編頁碼
