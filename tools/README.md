@@ -62,4 +62,4 @@ node tools/html2print300.js 券.html 券_300dpi        # 印刷店指定 300 dpi
 - 印之前用預覽圖解碼確認網址:`pip install opencv-python-headless` 後 `python3 -c "import cv2;print(cv2.QRCodeDetector().detectAndDecode(cv2.imread('預覽.png'))[0])"`
 
 ## md2pdf.js(計畫書排版 PDF)
-`NODE_PATH=<含 marked 的 node_modules> node tools/md2pdf.js 輸入.md 輸出.pdf "頁尾標題"`:A4、思源黑體/宋體、頁碼、【　】標黃、「送件版刪掉」段落灰框、「三個亮點」清單做成卡片。
+`NODE_PATH=<含 marked 的 node_modules> node tools/md2pdf.js 輸入.md 輸出.pdf "頁尾標題"`:A4、思源黑體/宋體、頁碼、【　】標黃、「送件版刪掉」段落灰框、「三個亮點」清單做成卡片。加 `PLAIN=1` = 純黑白、不用顏色(老闆 115/12/7 偏好)。
