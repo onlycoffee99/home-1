@@ -175,12 +175,12 @@ rows = [
 cell(tb.cell(2, 0), '咖啡飲品及餐點(門市)\n舞荳咖啡豆(零售/批發)\n掛耳包及客製代工', 8)
 for j, v in enumerate(['—', '【】\n【】\n【】', '免填', '—', '【】\n【】\n【】', '免填', '—', '【】\n【】\n【】', '免填'], 1):
     cell(tb.cell(2, j), v, 8, center=True)
-for j, v in ((2, '【】'), (5, '【】'), (8, '3,558')):
+for j, v in ((2, '2,325'), (5, '3,612'), (8, '3,558')):
     cell(tb.cell(3, j), v, 8, center=True)
-cell(tb.cell(4, 1), '【】', 8, center=True); cell(tb.cell(4, 4), '【】', 8, center=True); cell(tb.cell(4, 7), '3,558', 8, center=True)
+cell(tb.cell(4, 1), '2,325', 8, center=True); cell(tb.cell(4, 4), '3,612', 8, center=True); cell(tb.cell(4, 7), '3,558', 8, center=True)
 for j in (1, 4, 7):
     cell(tb.cell(5, j), '0', 8, center=True); cell(tb.cell(6, j), '0%', 8, center=True)
-cell(tb.cell(7, 1), '營業額為總機構(72941298)與分支機構公園一館(92629289)合計，以結算申報書為準；門市營業由分支機構開立發票，總機構以批發、代工為主；研發以人員自行投入未單獨列帳，故(B)為0', 8)
+cell(tb.cell(7, 1), '營業額為總機構(72941298)與分支機構公園一館(92629289)合計，依營業稅401彙總、待以結算申報書核對（公園一館112年5月起【待確認】）；門市營業由分支機構開立發票，總機構以批發、代工為主；研發以人員自行投入未單獨列帳，故(B)為0', 8)
 cell(tb.cell(8, 1), '500 千元', 9)
 shrink(tb, 8, 200000)
 textbox(s, 700000, 5700000, 10800000, 600000, [
