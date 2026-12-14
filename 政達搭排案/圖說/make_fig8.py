@@ -19,57 +19,51 @@ o = ['<svg xmlns="http://www.w3.org/2000/svg" width="1123" height="794" viewBox=
      '<rect x="14" y="14" width="1095" height="766" fill="none" stroke="#222" stroke-width="1.6"/>',
      T(46, 44, '圖八　地界標示圖（現地平面示意）', 17, bold=True),
      '<rect x="46" y="62" width="700" height="600" fill="#fff" stroke="#666" stroke-width="1.2"/>']
-# 328 農路
-o += ['<rect x="66" y="80" width="660" height="56" fill="#eeeeee" stroke="#999" stroke-width="1.4"/>',
-      T(82, 113, '梅山段 328（交通用地・農路）', 14, '#333', bold=True)]
+# 縣府道路(交通用地)
+o += ['<rect x="66" y="80" width="660" height="70" fill="#eeeeee" stroke="#999" stroke-width="1.4"/>',
+      T(82, 112, '縣府道路（梅山段 328 交通用地）', 14, '#333', bold=True)]
 # 329 梅花大排
-o += ['<rect x="66" y="136" width="660" height="70" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>',
-      '<line x1="90" y1="186" x2="700" y2="186" stroke="#1565c0" stroke-width="6" marker-end="url(#a8)"/>',
-      T(82, 162, '梅山段 329（水利用地）＝梅花大排　寬約 3.83 m　流向 →', 14, '#0d47a1', bold=True)]
-# 版橋(正門口)
-o += ['<rect x="460" y="130" width="78" height="82" fill="#bdbdbd" fill-opacity="0.85" stroke="#555" stroke-width="1.6"/>',
-      T(499, 226, '既設版橋', 12, '#333', 'middle', True), T(499, 240, '4.9 m×7.6 m', 11, '#555', 'middle')]
+o += ['<rect x="66" y="150" width="660" height="84" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>',
+      '<line x1="90" y1="210" x2="700" y2="210" stroke="#1565c0" stroke-width="6" marker-end="url(#a8)"/>',
+      T(82, 190, '梅山段 329（水利用地）＝梅花大排　寬約 3.83 m　流向 →', 14, '#0d47a1', bold=True)]
 # 349 廠區
-o += ['<polygon points="150,206 600,206 600,640 150,640" fill="url(#h8)" fill-opacity="0.55" stroke="#b8860b" stroke-width="1.6"/>',
-      T(375, 420, '梅山段 349', 20, '#7a5c00', 'middle', True),
-      T(375, 446, '政達木業有限公司二廠', 15, '#7a5c00', 'middle'),
-      T(375, 466, '（申請人使用之廠區土地，2,602.16 ㎡）', 12, '#8a7000', 'middle'),
-      '<rect x="480" y="206" width="38" height="10" fill="#6d4c41"/>', T(499, 256, '廠區正門口', 13, '#4e342e', 'middle', True)]
-# 既有圍牆(廠區右側)
-o += ['<line x1="576" y1="222" x2="576" y2="632" stroke="#757575" stroke-width="4" stroke-dasharray="14 5"/>',
-      T(566, 300, '既有圍牆', 12, '#555', 'end', True)]
-# 水管(管徑30 cm)= 地界
-o += ['<line x1="600" y1="640" x2="600" y2="212" stroke="#9e9e9e" stroke-width="12" stroke-linecap="round"/>',
-      '<line x1="600" y1="212" x2="600" y2="190" stroke="#9e9e9e" stroke-width="12"/>',
-      '<line x1="600" y1="640" x2="600" y2="206" stroke="#d50000" stroke-width="4"/>',
-      '<circle cx="600" cy="196" r="8" fill="#c62828" stroke="#fff" stroke-width="2"/>',
-      T(612, 228, '介入口（放流口）', 13, '#c62828', bold=True),
-      '<rect x="544" y="580" width="40" height="28" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.4"/>',
-      T(564, 599, '化糞池', 11, '#e65100', 'middle', True),
-      '<line x1="584" y1="594" x2="600" y2="594" stroke="#e65100" stroke-width="3"/>']
+o += ['<polygon points="150,234 600,234 600,640 150,640" fill="url(#h8)" fill-opacity="0.55" stroke="#b8860b" stroke-width="1.6"/>',
+      T(375, 440, '梅山段 349', 20, '#7a5c00', 'middle', True),
+      T(375, 466, '政達木業有限公司二廠', 15, '#7a5c00', 'middle'),
+      T(375, 486, '（申請人使用之廠區土地，2,602.16 ㎡）', 12, '#8a7000', 'middle'),
+      '<rect x="480" y="234" width="38" height="10" fill="#6d4c41"/>', T(499, 284, '廠區正門口', 13, '#4e342e', 'middle', True)]
+# 版橋(正門口,跨越329至道路)
+o += ['<rect x="460" y="144" width="78" height="96" fill="#bdbdbd" fill-opacity="0.85" stroke="#555" stroke-width="1.6"/>',
+      T(499, 256, '既設版橋', 12, '#333', 'middle', True), T(499, 270, '4.9 m×7.6 m', 11, '#555', 'middle')]
+# 既設水管(管徑30 cm)沿 329/道路交界 = 地界
+o += ['<line x1="120" y1="150" x2="640" y2="150" stroke="#9e9e9e" stroke-width="12" stroke-linecap="round"/>',
+      '<line x1="640" y1="150" x2="640" y2="196" stroke="#9e9e9e" stroke-width="12"/>',
+      '<line x1="66" y1="150" x2="726" y2="150" stroke="#d50000" stroke-width="4"/>',
+      '<circle cx="640" cy="200" r="8" fill="#c62828" stroke="#fff" stroke-width="2"/>',
+      T(628, 228, '介入口', 13, '#c62828', 'end', True)]
 # 地界標籤
-o += ['<rect x="612" y="330" width="126" height="110" rx="6" fill="#fff" stroke="#d50000" stroke-width="2.2"/>',
-      T(675, 354, '地界線', 16, '#d50000', 'middle', True),
-      T(675, 376, '＝沿既設水管', 13, '#d50000', 'middle', True),
-      T(675, 396, '管徑 30 cm', 13, '#111', 'middle', True),
-      T(675, 416, '（業主現場指認）', 11, '#555', 'middle'),
-      T(675, 432, '115.12.10 會勘', 11, '#555', 'middle'),
-      '<line x1="612" y1="385" x2="604" y2="385" stroke="#d50000" stroke-width="2"/>',
-      T(76, 654, '※ 示意圖，不按比例。地界依現地水管線經業主指認，非地政鑑界成果；介入口位置、管線長度依現地實測。', 11, '#777')]
+o += ['<rect x="560" y="300" width="178" height="116" rx="6" fill="#fff" stroke="#d50000" stroke-width="2.2"/>',
+      T(649, 324, '地界線', 16, '#d50000', 'middle', True),
+      T(649, 346, '水利用地（329）與', 13, '#d50000', 'middle', True),
+      T(649, 364, '縣府道路之交界', 13, '#d50000', 'middle', True),
+      T(649, 384, '＝沿既設水管（管徑 30 cm）', 12, '#111', 'middle', True),
+      T(649, 404, '（115.12.10 會勘現場指認）', 11, '#555', 'middle'),
+      '<line x1="700" y1="300" x2="700" y2="152" stroke="#d50000" stroke-width="2" stroke-dasharray="4 3"/>',
+      T(76, 654, '※ 示意圖，不按比例。地界依現地水管線經現場指認，非地政鑑界成果；管線長度、介入口位置依現地實測。', 11, '#777')]
 # 右側說明欄
 o += ['<rect x="766" y="62" width="332" height="230" fill="#fcfcfc" stroke="#333" stroke-width="1.2" rx="4"/>',
       T(780, 86, '圖　例', 15, bold=True),
-      '<line x1="784" y1="110" x2="830" y2="110" stroke="#d50000" stroke-width="4"/>', T(842, 114, '地界線（沿水管）', 12),
+      '<line x1="784" y1="110" x2="830" y2="110" stroke="#d50000" stroke-width="4"/>', T(842, 114, '地界線（水利用地／縣府道路）', 12),
       '<line x1="784" y1="136" x2="830" y2="136" stroke="#9e9e9e" stroke-width="12"/>', T(842, 140, '既設水管（管徑 30 cm）', 12),
-      '<line x1="784" y1="162" x2="830" y2="162" stroke="#757575" stroke-width="4" stroke-dasharray="14 5"/>', T(842, 166, '既有圍牆', 12),
+      '<rect x="784" y="154" width="46" height="18" fill="#eeeeee" stroke="#999"/>', T(842, 168, '縣府道路（交通用地）', 12),
       '<circle cx="807" cy="188" r="7" fill="#c62828"/>', T(842, 192, '介入口（放流口）', 12),
       '<rect x="784" y="206" width="46" height="18" fill="url(#h8)" stroke="#b8860b"/>', T(842, 220, '申請人廠區（梅山段349）', 12),
       '<rect x="784" y="232" width="46" height="18" fill="#e3f2fd" stroke="#1565c0"/>', T(842, 246, '水利用地（梅山段329・梅花大排）', 12),
       '<rect x="784" y="258" width="46" height="18" fill="#bdbdbd" stroke="#555"/>', T(842, 272, '既設版橋（正門口）', 12)]
 o += ['<rect x="766" y="304" width="332" height="170" fill="#fff8f8" stroke="#c62828" stroke-width="1.2" rx="4"/>',
       T(780, 328, '水管規格（現地實測）', 14, '#c62828', bold=True),
-      T(782, 352, '管　徑：30 cm（300 mm）', 13), T(782, 374, '位　置：廠區側邊圍牆外側，沿地界', 13),
-      T(782, 396, '　　　　至梅花大排護岸介入口', 13), T(782, 418, '占用寬度：以管徑計約 0.3 m', 13),
+      T(782, 352, '管　徑：30 cm（300 mm）', 13), T(782, 374, '位　置：沿水利用地與縣府道路交界', 13),
+      T(782, 396, '　　　　至梅花大排介入口', 13), T(782, 418, '占用寬度：以管徑計約 0.3 m', 13),
       T(782, 440, '量測日期：115年12月（業主現場量測）', 12, '#555'),
       T(782, 460, '現況照片：詳附現場照片', 12, '#555')]
 o += ['<rect x="766" y="486" width="332" height="120" fill="#f4f9ff" stroke="#1565c0" stroke-width="1.2" rx="4"/>',
@@ -78,7 +72,7 @@ o += ['<rect x="766" y="486" width="332" height="120" fill="#f4f9ff" stroke="#15
       T(782, 574, '交通用地　：冬山鄉梅山段328地號', 12), T(782, 594, '地籍依羅東地政事務所地籍圖謄本', 12, '#555')]
 # 標題欄
 o += ['<rect x="779" y="688" width="330" height="92" fill="#fafafa" stroke="#222" stroke-width="1.4"/>',
-      T(791, 712, '圖八　地界標示圖', 17, bold=True), T(791, 732, '現地平面示意（地界沿水管，管徑30 cm）', 13, '#444'),
+      T(791, 712, '圖八　地界標示圖', 17, bold=True), T(791, 732, '水利用地與縣府道路交界（沿水管，管徑30 cm）', 13, '#444'),
       '<line x1="787" y1="740" x2="1101" y2="740" stroke="#bbb"/>',
       T(791, 756, '案名：政達木業有限公司二廠生活污水搭排', 12, '#333'),
       T(791, 771, '現況圖（既設，無新設施工）｜ 115.12 補件 ｜ 第 8 張', 12, '#333')]
