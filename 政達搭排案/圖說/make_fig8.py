@@ -33,12 +33,17 @@ o += ['<polygon points="150,234 600,234 600,640 150,640" fill="url(#h8)" fill-op
       T(375, 486, '（申請人使用之廠區土地，2,602.16 ㎡）', 12, '#8a7000', 'middle'),
       '<rect x="480" y="234" width="38" height="10" fill="#6d4c41"/>', T(499, 284, '廠區正門口', 13, '#4e342e', 'middle', True)]
 # 版橋(正門口,跨越329至道路)
-o += ['<rect x="460" y="144" width="78" height="96" fill="#bdbdbd" fill-opacity="0.85" stroke="#555" stroke-width="1.6"/>',
+o += ['<rect x="460" y="118" width="78" height="122" fill="#bdbdbd" fill-opacity="0.85" stroke="#555" stroke-width="1.6"/>',
+      '<rect x="460" y="118" width="78" height="32" fill="none" stroke="#6a1b9a" stroke-width="2.4" stroke-dasharray="5 3"/>',
+      '<line x1="538" y1="128" x2="566" y2="104" stroke="#6a1b9a" stroke-width="1.6"/>',
+      T(568, 102, '版橋部分位於328（宜30線）', 12, '#6a1b9a', bold=True),
       T(499, 256, '既設版橋', 12, '#333', 'middle', True), T(499, 270, '4.9 m×7.6 m', 11, '#555', 'middle')]
 # 既設水管(管徑30 cm)沿 329/道路交界 = 地界
 o += ['<line x1="120" y1="150" x2="640" y2="150" stroke="#9e9e9e" stroke-width="12" stroke-linecap="round"/>',
       '<line x1="640" y1="150" x2="640" y2="196" stroke="#9e9e9e" stroke-width="12"/>',
       '<line x1="66" y1="150" x2="726" y2="150" stroke="#d50000" stroke-width="4"/>',
+      '<rect x="170" y="138" width="170" height="24" rx="4" fill="#d50000"/>',
+      T(255, 155, '地界線（＝既設水管）', 13, '#fff', 'middle', True),
       '<circle cx="640" cy="200" r="8" fill="#c62828" stroke="#fff" stroke-width="2"/>',
       T(628, 228, '介入口', 13, '#c62828', 'end', True)]
 # 地界標籤
@@ -49,7 +54,7 @@ o += ['<rect x="560" y="300" width="178" height="116" rx="6" fill="#fff" stroke=
       T(649, 384, '＝沿既設水管（管徑 30 cm）', 12, '#111', 'middle', True),
       T(649, 404, '（115.12.10 會勘現場指認）', 11, '#555', 'middle'),
       '<line x1="700" y1="300" x2="700" y2="152" stroke="#d50000" stroke-width="2" stroke-dasharray="4 3"/>',
-      T(76, 654, '※ 示意圖，不按比例。地界依現地水管線經現場指認，非地政鑑界成果；管線長度、介入口位置依現地實測。', 11, '#777')]
+      T(76, 654, '※ 示意圖，不按比例。地界依115.12.10會勘現場指認之既設水管位置；管線長度、介入口位置依現地實測。', 11, '#777')]
 # 右側說明欄
 o += ['<rect x="766" y="62" width="332" height="230" fill="#fcfcfc" stroke="#333" stroke-width="1.2" rx="4"/>',
       T(780, 86, '圖　例', 15, bold=True),

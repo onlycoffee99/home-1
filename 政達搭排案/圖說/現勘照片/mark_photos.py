@@ -43,7 +43,7 @@ for fn, solid, dash, lab, title in P:
     pg.paste(im2, ((1240-im2.width)//2, 180))
     yb = 180 + im2.height + 20
     D.text((70, yb), '紅色實線:地界(沿水管,經業主現場指認)。', font=f(28), fill='black')
-    D.text((70, yb+40), '地界依現場水管線指認,非地政鑑界成果。', font=f(28), fill='black')
+    D.text((70, yb+40), '地界依現場既設水管位置指認(115.12.10會勘)。', font=f(28), fill='black')
     pages.append(pg)
     pg.save(fn.replace('.jpg', '_標示.png'))
 pages[0].save('../../22_現場地界標示照片_政達二廠_1151204.pdf', save_all=True, append_images=pages[1:], resolution=150)
