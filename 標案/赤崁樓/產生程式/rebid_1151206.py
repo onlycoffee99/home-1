@@ -89,6 +89,38 @@ for t in d.tables:
             if '蔡錦佳' in n: set_cell(r.cells[-1], '手作課程顧問：體驗課程規劃及教材設計建議')
             if '黃荻昌' in n: set_cell(r.cells[-1], '文化顧問：文化沙龍內容規劃')
 
+# 協力人員:蔡錦佳、黃荻昌改為竇國昌(老闆 115/12/14)
+DOU1 = '竇國昌建築師現任社團法人臺南市建築師公會理事長，並主持竇國昌建築師事務所，兼任國立成功大學都市計劃學系講師，兼具建築規劃設計實務及都市計劃專業教學經驗。'
+DOU2 = '於本案擔任建築規劃顧問，借重其建築專業及臺南在地實務經驗，協助檢視基地環境條件、室內空間配置、相關法規限制及規劃方案之可行性，並就後續室內裝修設計圖說送審及施作可能遭遇之課題提供專業建議，提升本案空間規劃之完整性及實務可行性。'
+for t in d.tables:
+    if t.rows[0].cells[0].text.strip() == '姓名' and '本案分工' in t.rows[0].cells[-1].text:
+        for r in list(t.rows[1:]):
+            n = r.cells[0].text
+            if '蔡錦佳' in n:
+                c = ucells(r)
+                set_cell(c[0], '竇國昌理事長')
+                set_cell(c[1], '社團法人臺南市建築師公會理事長；竇國昌建築師事務所主持人；國立成功大學都市計劃學系講師')
+                set_cell(c[2], '建築規劃顧問：室內空間配置及法規可行性檢視')
+            elif '黃荻昌' in n:
+                t._tbl.remove(r._tr)
+h = next(p for p in body.iter(qn('w:p')) if ptext(p).strip() == '蔡錦佳老師' and p.getparent() is body)
+set_par(h, '竇國昌理事長')
+e = h.getnext(); paras = []
+while e is not None and not ptext(e).strip().startswith('徐鈺清'):
+    paras.append(e); e = e.getnext()
+set_par(paras[0], DOU1); set_par(paras[1], DOU2)
+for x in paras[2:]: remove(x)
+for p in body.iter(qn('w:p')):
+    s_ = ptext(p)
+    if s_.startswith('為使本案兼顧文化內容') and '均已簽署合作同意書' in s_:
+        set_par(p, s_.replace('並均已簽署合作同意書(詳附件)', '合作意向書詳附件一'))
+# 圖6 工作組織圖:協力人員框改為竇國昌等四位(img/org_1151214.png)
+import os as _os
+_org = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'img', 'org_1151214.png')
+for t in d.tables:
+    if '工作組織圖' in ptext(t._tbl):
+        b = t._tbl.find('.//{http://schemas.openxmlformats.org/drawingml/2006/main}blip')
+        d.part.related_parts[b.get(qn('r:embed'))]._blob = open(_org, 'rb').read()
 # ================= C. 貳、整體營運與服務規劃 =================
 set_par(find('「時間到茶館｜在赤崁，喝一杯有故事的臺灣茶」。'),
  '「時間到茶館｜在赤崁，喝一杯有故事的臺灣茶」。在商圈喝茶，故事要用講的；在赤崁樓遊客中心2樓，故事就在窗外。本茶館每一款茶都對應一個遊客走下樓就看得到的古蹟物件——普羅民遮城的紅磚遺構、九座贔屭碑、文昌閣的魁星、海神廟——並依赤崁樓本身的歷史分為「荷蘭、明鄭、清代、日治」四章，讓遊客從一張茶單讀完赤崁樓，喝完再下樓去看它。我們稱之為「窗外就是茶單」。')
@@ -174,7 +206,7 @@ rebuild(table_by_header('季節', '活動主題', '內容說明'), [
  ['3～4月', '媽祖誕辰、春茶', '「府城三郊」講座及大天后宮走讀；春茶品飲會；兒童節親子故事場'],
  ['4月', '鄭成功文化節(依市府公告)', '「承天府」主題週'],
  ['5月', '國中教育會考', '第二波考生祝福'],
- ['6～8月', '暑假(延長營業至21:00)', '赤崁夕照時刻、九碑冷泡；暑期學生文化體驗營；鐵道與城市記憶講座'],
+ ['6～8月', '暑假(延長營業至21:00)', '赤崁夕照時刻、九碑冷泡；暑期學生文化體驗營；府城建築與古蹟空間講座'],
  ['農曆7月7日', '赤崁樓文昌閣祭魁星、府城「做十六歲」', '年度主檔：十六歲青少年憑證件贈茶；「府城成年禮」講座'],
  ['9～11月', '赤嵌萬神節、赤嵌生活節、文化資產月', '茶館擔任集點站及講座場地；赤崁樓建築變遷及贔屭碑導覽'],
  ['12～2月', '年終、春節、元宵', '赤崁四百年茶禮盒；新春限定茶飲；元宵節延長營業'],
@@ -302,21 +334,6 @@ rebuild(t19, [
 sect = body.find(qn('w:sectPr')); last = sect.getprevious()
 def pagebreak(): return parse_xml(f'<w:p xmlns:w="{W}"><w:r><w:br w:type="page"/></w:r></w:p>')
 heading_tpl = find('團隊介紹與經營願景')  # 只借字型,不借編號
-pdf = pymupdf.open(PDF)
-import os, tempfile
-tmp = tempfile.mkdtemp()
-els = []
-pages = [i for i in range(len(pdf)) if (pdf[i].get_text().strip().startswith(('附件一', '附件二')) or i >= 34)]
-for k, i in enumerate(range(34, len(pdf))):
-    pix = pdf[i].get_pixmap(dpi=200)
-    fn = os.path.join(tmp, f'a{i}.jpg'); pix.pil_save(fn, quality=82)
-    p = d.add_paragraph(); p.alignment = 1
-    r = p.add_run(); r.add_break(docx.enum.text.WD_BREAK.PAGE); r.add_picture(fn, height=Cm(23.0))
-    pf = p.paragraph_format; pf.space_before = 0; pf.space_after = 0; pf.line_spacing = 1.0
-    body.remove(p._p)
-    els.append(p._p)
-# 附件三
-els.append(pagebreak())
 def plain(text, bold=False, size=14, center=False):
     p = d.add_paragraph(); r = p.add_run(text); r.bold = bold
     from docx.shared import Pt
@@ -325,6 +342,35 @@ def plain(text, bold=False, size=14, center=False):
     rf.set(qn('w:eastAsia'), '標楷體')
     if center: p.alignment = 1
     body.remove(p._p); return p._p
+pdf = pymupdf.open(PDF)
+import os, tempfile
+tmp = tempfile.mkdtemp()
+els = []
+pages = [i for i in range(len(pdf)) if (pdf[i].get_text().strip().startswith(('附件一', '附件二')) or i >= 34)]
+# 附件一原為 35~39 頁(蔡、黃、徐、廣廓、傳宇);115/12/14 老闆:協力人員蔡、黃改為竇國昌 → 拿掉前兩頁、其餘改編號 1~3
+for i, (o, n_) in zip((36, 37, 38), (('3.', '1.'), ('4.', '2.'), ('5.', '3.'))):
+    pg = pdf[i]
+    for w in pg.get_text('words'):
+        if w[4].startswith(o):
+            rr = pymupdf.Rect(w[:4]); rr.x1 = rr.x0 + (rr.x1 - rr.x0) * 2 / max(len(w[4]), 2) + 1
+            pg.add_redact_annot(rr, fill=(1, 1, 1)); pg.apply_redactions(images=0)
+            pg.insert_text((rr.x0, rr.y1 - 2), n_, fontsize=(rr.y1 - rr.y0) * 0.85, fontname='tiro')
+            break
+first = True
+for k, i in enumerate([x for x in range(34, len(pdf)) if x not in (34, 35)]):
+    if first:
+        els.append(pagebreak()); els.append(plain('附件一、合作意向書', bold=True, size=16)); first = False
+    pix = pdf[i].get_pixmap(dpi=200)
+    fn = os.path.join(tmp, f'a{i}.jpg'); pix.pil_save(fn, quality=82)
+    p = d.add_paragraph(); p.alignment = 1
+    r = p.add_run()
+    if k: r.add_break(docx.enum.text.WD_BREAK.PAGE)
+    r.add_picture(fn, height=Cm(21.5 if k == 0 else 23.0))
+    pf = p.paragraph_format; pf.space_before = 0; pf.space_after = 0; pf.line_spacing = 1.0
+    body.remove(p._p)
+    els.append(p._p)
+# 附件三
+els.append(pagebreak())
 els.append(plain('附件三、赤崁四百年茶單與四層設計', bold=True, size=16))
 els.append(plain('每一款茶以「史實、物件、風味、體驗」四層設計；史實均附官方或學術出處，印製前由府城文史顧問審定。價格為參考售價(元)。', size=12))
 base = table_by_header('類別', '主要品項', '參考售價')
