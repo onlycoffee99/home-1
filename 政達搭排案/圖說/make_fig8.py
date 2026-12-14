@@ -21,7 +21,7 @@ o = ['<svg xmlns="http://www.w3.org/2000/svg" width="1123" height="794" viewBox=
      '<rect x="46" y="62" width="700" height="600" fill="#fff" stroke="#666" stroke-width="1.2"/>']
 # 縣府道路(交通用地)
 o += ['<rect x="66" y="80" width="660" height="70" fill="#eeeeee" stroke="#999" stroke-width="1.4"/>',
-      T(82, 112, '縣府道路（梅山段 328 交通用地）', 14, '#333', bold=True)]
+      T(82, 112, '縣府道路（梅山段 328・宜30線）', 14, '#333', bold=True)]
 # 329 梅花大排
 o += ['<rect x="66" y="150" width="660" height="84" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>',
       '<line x1="90" y1="210" x2="700" y2="210" stroke="#1565c0" stroke-width="6" marker-end="url(#a8)"/>',
@@ -55,7 +55,7 @@ o += ['<rect x="766" y="62" width="332" height="230" fill="#fcfcfc" stroke="#333
       T(780, 86, '圖　例', 15, bold=True),
       '<line x1="784" y1="110" x2="830" y2="110" stroke="#d50000" stroke-width="4"/>', T(842, 114, '地界線（水利用地／縣府道路）', 12),
       '<line x1="784" y1="136" x2="830" y2="136" stroke="#9e9e9e" stroke-width="12"/>', T(842, 140, '既設水管（管徑 30 cm）', 12),
-      '<rect x="784" y="154" width="46" height="18" fill="#eeeeee" stroke="#999"/>', T(842, 168, '縣府道路（交通用地）', 12),
+      '<rect x="784" y="154" width="46" height="18" fill="#eeeeee" stroke="#999"/>', T(842, 168, '縣府道路（梅山段328・宜30線）', 12),
       '<circle cx="807" cy="188" r="7" fill="#c62828"/>', T(842, 192, '介入口（放流口）', 12),
       '<rect x="784" y="206" width="46" height="18" fill="url(#h8)" stroke="#b8860b"/>', T(842, 220, '申請人廠區（梅山段349）', 12),
       '<rect x="784" y="232" width="46" height="18" fill="#e3f2fd" stroke="#1565c0"/>', T(842, 246, '水利用地（梅山段329・梅花大排）', 12),
@@ -69,7 +69,7 @@ o += ['<rect x="766" y="304" width="332" height="170" fill="#fff8f8" stroke="#c6
 o += ['<rect x="766" y="486" width="332" height="120" fill="#f4f9ff" stroke="#1565c0" stroke-width="1.2" rx="4"/>',
       T(780, 510, '土地標示', 14, '#0d47a1', bold=True),
       T(782, 534, '申請人土地：冬山鄉梅山段349地號', 12), T(782, 554, '水利用地　：冬山鄉梅山段329地號', 12),
-      T(782, 574, '交通用地　：冬山鄉梅山段328地號', 12), T(782, 594, '地籍依羅東地政事務所地籍圖謄本', 12, '#555')]
+      T(782, 574, '縣府道路　：冬山鄉梅山段328地號（宜30線）', 12), T(782, 594, '依地籍圖謄本及府水行字第1150216351號會勘通知單', 11, '#555')]
 # 標題欄
 o += ['<rect x="779" y="688" width="330" height="92" fill="#fafafa" stroke="#222" stroke-width="1.4"/>',
       T(791, 712, '圖八　地界標示圖', 17, bold=True), T(791, 732, '水利用地與縣府道路交界（沿水管，管徑30 cm）', 13, '#444'),
