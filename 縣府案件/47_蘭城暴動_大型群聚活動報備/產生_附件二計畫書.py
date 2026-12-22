@@ -6,7 +6,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH as A,WD_COLOR_INDEX as C
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT as V
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-H=os.path.dirname(os.path.abspath(__file__));OUT=H+'/附件二_活動安全工作計畫.docx'
+H=os.path.dirname(os.path.abspath(__file__));ID=os.environ.get('EVENT_ID');O=os.environ.get('OUTDIR',H);OUT=O+'/附件二_活動安全工作計畫.docx'
 N='{{【　　　】}}'
 M='目的事業主管局處'
 CK=[ # 欄,內容,頁碼關鍵字,單位
@@ -82,10 +82,10 @@ def build(pg):
     P(d,'※如安全管理事項未檢討，已註明原因並予以刪除線註記。',12,True,A.CENTER,line=20,before=4)
     P(d,'壹、活動資料',16,True,A.CENTER,line=28,brk=True)
     q=lambda s,l=0,h=1.0,**k:P(d,s,14,left=l,hang=h,**k)
-    q('一、活動名稱：__第二屆蘭城暴動LanTown Riot音樂祭__（主辦單位：佛光大學熱門音樂社；協辦及場地營運單位：輕車悠遊股份有限公司）。')
+    q('一、活動名稱：__第二屆蘭城暴動LanTown Riot音樂祭（蘭城暴動LanTown Riot礁溪龐克復興VOL2）__（主辦單位：佛光大學熱門音樂社；協辦及場地營運單位：輕車悠遊股份有限公司）。')
     q('二、活動目的：__集結佛光大學歷屆校友與在校樂團及宜蘭在地學生樂團，提供青年原創音樂展演舞台，推廣宜蘭青年音樂文化，並活化礁溪溫泉公園藝文空間__。')
     q('三、活動地點：宜蘭縣__礁溪鄉公園路16號（礁溪溫泉公園礁溪劇場）__；詳如附圖一、附圖二。')
-    q('四、負責人基本資料：姓名：{{【　　　】}}；身分證字號：{{【　　　　　　】}}(身分證影本如附件)')
+    q('四、負責人基本資料：姓名：__賴柏丞__；身分證字號：'+(ID or '{{【　　　　　　】}}')+'(身分證影本如附件)')
     q('五、緊急聯絡資訊：')
     for x in['(一)本次活動第一聯絡人：{{黃翊婷}}；電話：{{0987-008-838}}(主辦單位)','(二)本次活動第二聯絡人：鄭玉屏；電話：0975-328-779(場地營運單位)','(三)消防機關：119；宜蘭縣政府消防局礁溪消防分隊 03-9882903','(四)警察機關：110；宜蘭縣政府警察局礁溪分局 03-9882053','(五)醫療機關：杏和醫院（礁溪鄉）03-9886996','(六)其他：宜蘭縣政府工商旅遊處 03-9251000轉1811']:q(x,.9,1.0)
     q('六、活動對象：一般民眾、學生及樂團愛好者，活動於開放式公園辦理，可能包含長者、小孩及身心障礙者。')
@@ -111,7 +111,7 @@ def build(pg):
     t=table(d,[['負責人','分組','成員名單','主要任務']]+[['',x,f"組長：{n}\n電話：{N}\n組員：{h}",k] for x,n,h,k in g],[3.1,2.5,7.4,4],12,21,'cc  ',minh=1.9)
     m=t.cell(1,0).merge(t.cell(len(g),0))
     for x in m.paragraphs[1:]:x._element.getparent().remove(x._element)
-    m.paragraphs[0].clear();cell(m,['活動負責人','姓名：',N,'聯絡電話：',N],13,A.CENTER,line=24)
+    m.paragraphs[0].clear();cell(m,['活動負責人','姓名：','__賴柏丞__','聯絡電話：',N],13,A.CENTER,line=24)
     P(d,'參、活動安全管理對策',16,True,A.CENTER,line=28,brk=True)
     h=lambda s:P(d,s,14,True,before=12,keep=True)
     a=lambda s:q(s,.5,1.0);n=lambda s:q(s,.9,.95)
@@ -151,7 +151,7 @@ def build(pg):
     pic('附件四　宜蘭縣政府115年10月15日府旅商字第1150170314B號函','縣府函-1.jpg',15.5);pic('附件四（續）','縣府函-2.jpg',15.5)
     d.save(OUT)
 def pdf():
-    subprocess.run(['soffice','--headless','--convert-to','pdf','--outdir',H,OUT],check=True,capture_output=True)
+    subprocess.run(['soffice','--headless','--convert-to','pdf','--outdir',O,OUT],check=True,capture_output=True)
     import pdfplumber
     return [re.sub(r'\s','',p.extract_text()or'') for p in pdfplumber.open(OUT[:-4]+'pdf').pages]
 from PIL import Image
